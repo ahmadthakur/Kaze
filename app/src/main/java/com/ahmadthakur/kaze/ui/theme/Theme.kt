@@ -1,6 +1,5 @@
 package com.ahmadthakur.kaze.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,35 +8,56 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = Windy,
+    onPrimary = Color(0xFF162021),
+    primaryContainer = Color(0xFF334445),
+    onPrimaryContainer = Windy,
+    secondary = SalmonSmoke,
+    onSecondary = Color(0xFF261918),
+    secondaryContainer = Color(0xFF4A3837),
+    onSecondaryContainer = SalmonSmoke,
+    tertiary = TamedBeauty,
+    onTertiary = Color(0xFF231923),
+    tertiaryContainer = Color(0xFF473646),
+    onTertiaryContainer = TamedBeauty,
+    background = DarkBackground,
+    onBackground = DarkOnSurface,
+    surface = DarkSurface,
+    onSurface = DarkOnSurface,
+    surfaceVariant = DarkSurfaceVariant,
+    onSurfaceVariant = SoftKind
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = Color(0xFF3F5859), // Deep readable teal matching Windy
     onPrimary = Color.White,
+    primaryContainer = Windy,
+    onPrimaryContainer = Color(0xFF162324),
+    secondary = Color(0xFF6B4C4B), // Deep cozy salmon matching SalmonSmoke
     onSecondary = Color.White,
+    secondaryContainer = SalmonSmoke,
+    onSecondaryContainer = Color(0xFF281A19),
+    tertiary = Color(0xFF6A4D68), // Deep cozy mauve matching TamedBeauty
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    tertiaryContainer = TamedBeauty,
+    onTertiaryContainer = Color(0xFF261725),
+    background = LightBackground,
+    onBackground = LightOnSurface,
+    surface = LightSurface,
+    onSurface = LightOnSurface,
+    surfaceVariant = LightSurfaceVariant,
+    onSurfaceVariant = LightOnSurfaceVariant
 )
 
 @Composable
 fun KazeTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Set default dynamicColor to false so our cozy theme colors take effect
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

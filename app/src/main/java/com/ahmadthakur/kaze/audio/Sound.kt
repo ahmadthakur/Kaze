@@ -9,6 +9,8 @@ data class Sound(
     val label: String,
     val assetPath: String,
     val iconRes: Int,
+    val bgRes: Int = 0,
+    val category: String = "Nature",
     private var _volume: Float = 0.0f,
     private var _enabled: Boolean = false
 ) {
